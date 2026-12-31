@@ -78,6 +78,12 @@ So I gave it a hint: sentences near the start get a head start in the voting. Th
 - **It only sees matching words.** *The storm* and *the hurricane* get no credit for meaning nearly the same.
 - **ROUGE is a rough measure.** It rewards using the same words as the journalist. A good summary in different words scores badly.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 27 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
