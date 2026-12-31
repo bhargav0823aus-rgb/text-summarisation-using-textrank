@@ -1,4 +1,4 @@
-# The Short Version
+# Text Summarisation Using TextRank
 
 Can a program pick the three most important sentences in a news story, without understanding a word of it?
 

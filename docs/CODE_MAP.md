@@ -1,4 +1,4 @@
-# Code map: The Short Version
+# Code map: Text Summarisation Using TextRank
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
