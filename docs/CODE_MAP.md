@@ -25,7 +25,7 @@ Splits an article into sentences and words.
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`split_sentences()`](../src/shortener/text.py#L9) | Cuts text after . ! and ?, but not after "Dr." or initials | TextRank works with whole sentences | `one` in evaluate.py |
-| [`words()`](../src/shortener/text.py#L20) | Lists the words and numbers in lower case | Used for scoring | `key_words`, `prepare` in rouge.py |
+| [`words()`](../src/shortener/text.py#L20) | Lists the words and numbers of a text in lower case | ROUGE compares these lists | `key_words`, `prepare` in rouge.py |
 | [`key_words()`](../src/shortener/text.py#L24) | The same, without very common words | Sharing the word "the" does not make two sentences similar | `similarity` in textrank.py |
 
 ## textrank.py
@@ -44,10 +44,10 @@ Scores a summary against one written by a person.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`prepare()`](../src/shortener/rouge.py#L14) | Turns text into stems | "Rescued" and "rescue" should count as the same word | `best_possible` in evaluate.py, `rouge` |
+| [`prepare()`](../src/shortener/rouge.py#L14) | Cuts every word of four letters or more down to its stem | "Rescued" and "rescue" should count as the same word | `best_possible` in evaluate.py, `rouge` |
 | [`f1()`](../src/shortener/rouge.py#L19) | Balances how much was covered and how much was needed | All three scores use it | `rouge_n`, `rouge` |
-| [`rouge_n()`](../src/shortener/rouge.py#L23) | Counts shared words (n = 1) or word pairs (n = 2) | ROUGE-1 and ROUGE-2 | `best_possible` in evaluate.py, `rouge` |
-| [`longest_shared()`](../src/shortener/rouge.py#L28) | Finds the longest run of shared words in the same order | Needed for ROUGE-L | `rouge` |
+| [`rouge_n()`](../src/shortener/rouge.py#L23) | Counts shared words (n = 1) or word pairs (n = 2) | Gives the scores called ROUGE-1 and ROUGE-2 | `best_possible` in evaluate.py, `rouge` |
+| [`longest_shared()`](../src/shortener/rouge.py#L28) | Finds the longest run of shared words in the same order, with gaps allowed | ROUGE-L is built on this length | `rouge` |
 | [`rouge()`](../src/shortener/rouge.py#L38) | Returns all three scores | The function you normally use | `one` in evaluate.py |
 
 ## stemmer.py
