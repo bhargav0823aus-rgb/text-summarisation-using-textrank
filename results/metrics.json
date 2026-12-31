@@ -1,0 +1,92 @@
+{
+  "tuning_articles": 1500,
+  "test_articles": 5000,
+  "sentences_per_article": 33.3,
+  "tuning": {
+    "0.0": 14.22,
+    "0.5": 15.32,
+    "1.0": 15.83,
+    "1.5": 15.83,
+    "2.0": 15.56,
+    "3.0": 14.92
+  },
+  "early": 1.0,
+  "test": {
+    "three random sentences": {
+      "rouge1": 28.53,
+      "rouge2": 8.27,
+      "rougeL": 17.68,
+      "rouge2_95ci": [
+        8.03,
+        8.53
+      ]
+    },
+    "TextRank": {
+      "rouge1": 35.13,
+      "rouge2": 13.83,
+      "rougeL": 22.61,
+      "rouge2_95ci": [
+        13.58,
+        14.1
+      ]
+    },
+    "TextRank with a head start (early=1.0)": {
+      "rouge1": 37.53,
+      "rouge2": 15.68,
+      "rougeL": 23.98,
+      "rouge2_95ci": [
+        15.4,
+        15.95
+      ]
+    },
+    "first three sentences": {
+      "rouge1": 40.11,
+      "rouge2": 17.55,
+      "rougeL": 25.12,
+      "rouge2_95ci": [
+        17.22,
+        17.88
+      ]
+    },
+    "best possible": {
+      "rouge1": 57.02,
+      "rouge2": 33.69,
+      "rougeL": 40.03,
+      "rouge2_95ci": [
+        33.29,
+        34.15
+      ]
+    }
+  },
+  "where_the_picks_come_from": {
+    "TextRank": [
+      0.2791,
+      0.1573,
+      0.115,
+      0.0812,
+      0.064,
+      0.0778,
+      0.0729,
+      0.0614,
+      0.0503,
+      0.0409
+    ],
+    "best possible": [
+      0.3463,
+      0.1777,
+      0.1129,
+      0.0743,
+      0.0597,
+      0.0618,
+      0.0515,
+      0.0446,
+      0.0362,
+      0.0349
+    ]
+  },
+  "head_start_minus_first_three_rouge2_95ci": [
+    -2.12,
+    -1.64
+  ],
+  "textrank_beats_first_three_on": 0.356
+}
